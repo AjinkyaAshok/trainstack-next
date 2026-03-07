@@ -1,4 +1,4 @@
-# SweatSync - Next.js App Router
+# TrainStack - Next.js App Router
 
 A modern workout tracking application built with Next.js App Router, featuring AI-powered workout analysis.
 
@@ -14,24 +14,20 @@ A modern workout tracking application built with Next.js App Router, featuring A
 ## Features
 
 - User authentication (sign in, sign up, password reset)
-- Workout plans showcase
-- Reviews and testimonials
-- Free trial signup
-- **AI Workout Analyzer** - Get AI-powered suggestions for your workouts
+- Workout tracking with exercises, sets, reps, and weights
+- Workout timer
+- Workout history (per user)
+- **AI Workout Assistant** - Get AI-powered suggestions and answers to fitness questions
 
 ## Project Structure
 
 ```
-sweatsync-next/
+trainstack/
 ├── src/
 │   ├── app/                    # Next.js App Router pages
 │   │   ├── api/               # API routes
 │   │   │   └── analyze-workout/
-│   │   ├── forgot/            # Password reset page
 │   │   ├── join/              # Auth page (sign in/up)
-│   │   ├── reviews/           # Reviews page
-│   │   ├── trials/            # Trials page
-│   │   ├── workoutplans/      # Workout plans page
 │   │   ├── globals.css        # Global styles
 │   │   ├── layout.tsx         # Root layout
 │   │   ├── page.tsx           # Home page
@@ -39,10 +35,11 @@ sweatsync-next/
 │   ├── components/            # React components
 │   │   ├── Footer.tsx
 │   │   ├── Header.tsx
-│   │   ├── HeroVideo.tsx
-│   │   ├── MiddleFeatures.tsx
-│   │   ├── TextTransition.tsx
-│   │   └── WorkoutAnalyzer.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── WorkoutAnalyzer.tsx
+│   │   ├── WorkoutHistory.tsx
+│   │   ├── WorkoutTimer.tsx
+│   │   └── WorkoutTracker.tsx
 │   ├── hooks/                 # Custom hooks
 │   │   ├── useAnalyzeWorkout.ts
 │   │   └── useAuth.ts
@@ -69,7 +66,7 @@ sweatsync-next/
 
 1. Navigate to the project directory:
    ```bash
-   cd sweatsync-next
+   cd trainstack
    ```
 
 2. Install dependencies:

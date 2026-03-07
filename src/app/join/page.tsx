@@ -64,7 +64,7 @@ export default function Join() {
           {/* Logo */}
           <div className="mb-8 flex items-center gap-2">
             <Activity className="h-8 w-8 text-accent" />
-            <span className="text-2xl font-bold">SweatSync</span>
+            <span className="text-2xl font-bold">TrainStack</span>
           </div>
 
           {/* Title */}

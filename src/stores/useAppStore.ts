@@ -128,7 +128,7 @@ export const useAppStore = create<AppState>()(
       setAnalysisResult: (result) => set({ analysisResult: result }),
     }),
     {
-      name: 'sweatsync-storage',
+      name: 'trainstack-storage',
       partialize: (state) => ({ 
         workoutsByUser: state.workoutsByUser,
       }),

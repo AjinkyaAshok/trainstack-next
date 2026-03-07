@@ -6,7 +6,7 @@ import { Providers } from './providers'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'SweatSync - Transform Your Fitness Journey',
+  title: 'TrainStack - Transform Your Fitness Journey',
   description: 'A modern workout tracking application to help you achieve your fitness goals.',
 }
 

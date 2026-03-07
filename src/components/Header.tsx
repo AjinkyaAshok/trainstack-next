@@ -30,7 +30,7 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <Activity className="h-6 w-6 text-accent" />
-          <span className="text-lg font-semibold">SweatSync</span>
+          <span className="text-lg font-semibold">TrainStack</span>
         </Link>
 
         {/* Auth Button */}

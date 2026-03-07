@@ -7,7 +7,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-2 text-text-secondary">
             <Activity className="h-5 w-5" />
-            <span className="text-sm">SweatSync &copy; {new Date().getFullYear()}</span>
+            <span className="text-sm">TrainStack &copy; {new Date().getFullYear()}</span>
           </div>
 
           <div className="flex items-center gap-4">
