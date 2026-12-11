@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
         : '\nIf asked about saved history, explain that workout history access can be enabled in the assistant.') },
       { role: 'user', content: workout },
     ]
-    const options = { model: 'llama-3.1-8b-instant', temperature: 0.7, max_tokens: 500 }
+    const options = { model: 'openai/gpt-oss-20b', temperature: 0.7, max_tokens: 1500 }
     const mcp = history.data && createWorkoutMcp(history.data)
     let analysis
 
