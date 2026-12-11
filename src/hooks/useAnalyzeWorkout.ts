@@ -7,13 +7,25 @@ interface AnalyzeWorkoutResponse {
   error?: string
 }
 
-async function analyzeWorkout(workoutText: string): Promise<AnalyzeWorkoutResponse> {
+function getRequest(workoutText: string, useHistory: boolean) {
+  const state = useAppStore.getState()
+  const history = useHistory ? state.getUserWorkouts().map(
+    ({ name, completedAt, exercises }) => ({
+      name,
+      completedAt,
+      exercises: exercises.map(({ name, sets, reps, weight }) => ({ name, sets, reps, weight })),
+    })
+  ) : undefined
+  return { workoutText, history, user: state.user }
+}
+
+async function analyzeWorkout({ workoutText, history }: ReturnType<typeof getRequest>): Promise<AnalyzeWorkoutResponse> {
   const response = await fetch('/api/analyze-workout', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ workout: workoutText }),
+    body: JSON.stringify({ workout: workoutText, history }),
   })
 
   if (!response.ok) {
@@ -27,16 +39,23 @@ async function analyzeWorkout(workoutText: string): Promise<AnalyzeWorkoutRespon
 export function useAnalyzeWorkout() {
   const setAnalysisResult = useAppStore((state) => state.setAnalysisResult)
 
-  return useMutation({
+  const mutation = useMutation({
     mutationFn: analyzeWorkout,
-    onSuccess: (data) => {
+    onSuccess: (data, { user }) => {
+      if (user !== useAppStore.getState().user) return
       if (data.success && data.analysis) {
         setAnalysisResult(data.analysis)
       }
     },
-    onError: (error: Error) => {
+    onError: (error: Error, { user }) => {
+      if (user !== useAppStore.getState().user) return
       console.error('Workout analysis failed:', error.message)
       setAnalysisResult(null)
     },
   })
+
+  return {
+    ...mutation,
+    ask: (workoutText: string, useHistory: boolean) => mutation.mutate(getRequest(workoutText, useHistory)),
+  }
 }
