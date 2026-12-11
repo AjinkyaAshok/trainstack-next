@@ -72,7 +72,10 @@ export const useAppStore = create<AppState>()(
       // Auth state
       user: null,
       isAuthLoading: true,
-      setUser: (user) => set({ user }),
+      setUser: (user) => set((state) => ({
+        user,
+        analysisResult: user?.uid === state.user?.uid ? state.analysisResult : null,
+      })),
       setAuthLoading: (loading) => set({ isAuthLoading: loading }),
       
       // UI state

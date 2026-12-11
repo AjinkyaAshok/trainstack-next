@@ -7,12 +7,15 @@ import { useAppStore } from '@/stores/useAppStore'
 
 export function WorkoutAnalyzer() {
   const [localWorkout, setLocalWorkout] = useState('')
+  const user = useAppStore((state) => state.user)
+  const [historyUser, setHistoryUser] = useState<typeof user>(null)
+  const useHistory = Boolean(user && historyUser === user)
   const { analysisResult, setAnalysisResult } = useAppStore()
-  const { mutate: analyzeWorkout, isPending, isError, error } = useAnalyzeWorkout()
+  const { ask: analyzeWorkout, isPending, isError, error } = useAnalyzeWorkout()
 
   const handleAnalyze = () => {
     if (!localWorkout.trim()) return
-    analyzeWorkout(localWorkout)
+    analyzeWorkout(localWorkout, useHistory)
   }
 
   const handleClear = () => {
@@ -41,12 +44,25 @@ export function WorkoutAnalyzer() {
             onChange={(e) => setLocalWorkout(e.target.value)}
             placeholder="Examples:
 • Analyze my workout: Bench Press 4x8, Squats 3x10...
+• What was my last leg workout?
 • How can I improve my deadlift form?
 • What's a good workout split for building muscle?
 • How many rest days should I take per week?"
             className="min-h-[150px] w-full resize-none rounded-lg border border-border bg-bg-primary p-3 text-sm focus:border-accent focus:outline-none"
             disabled={isPending}
           />
+
+          {user && (
+            <label className="mt-3 flex items-center gap-2 text-sm text-text-secondary">
+              <input
+                type="checkbox"
+                checked={useHistory}
+                disabled={isPending}
+                onChange={(event) => setHistoryUser(event.target.checked ? user : null)}
+              />
+              Share workouts saved in this browser with the assistant
+            </label>
+          )}
 
           <div className="mt-4 flex gap-3">
             <button

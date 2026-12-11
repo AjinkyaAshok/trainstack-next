@@ -135,3 +135,11 @@ npm run lint     # Run ESLint
 ## License
 
 MIT
+
+### Ask about a saved workout
+
+1. Sign in and save a workout named **Leg Day** with at least one exercise.
+2. In **AI Workout Assistant**, check **Share workouts saved in this browser with the assistant**.
+3. Ask **What was my last leg workout?** You can also search by exercise name, for example **What was my last workout with squats?**
+
+TrainStack sends the active account's browser history to its analysis route for that request. The route creates an in-process MCP client and server, discovers `get_last_workout`, and lets Groq request it. The lookup matches workout or exercise names and returns the newest match. Groq receives the lookup result to write the answer. The checkbox starts unchecked. The normal assistant is still available without sharing history.
